@@ -1,0 +1,267 @@
+import requests
+from bs4 import BeautifulSoup
+
+KEYWORD = "Matty Moors"
+EXCLUDE_DOMAINS = ["mozilla.org", "firefox.com"]
+OUTPUT_FILE = "results.txt"
+
+def is_mozilla(url):
+    return any(domain in url for domain in EXCLUDE_DOMAINS)
+
+def search_bing(query, num_results=10):
+    url = f"https://www.bing.com/search?q={query.replace(' ', '+')}&count={num_results}"
+    headers = {"User-Agent": "Mozilla/5.0"}
+    response = requests.get(url, headers=headers)
+    soup = BeautifulSoup(response.text, "html.parser")
+    results = []
+    for item in soup.find_all('li', {'class': 'b_algo'}):
+        link = item.find('a', href=True)
+        if link and not is_mozilla(link['href']):
+            results.append(link['href'])
+    return results
+
+def fetch_and_save_results():
+    print(f"Zoeken naar '{KEYWORD}' (behalve Mozilla-gerelateerde bronnen)...")
+    results = search_bing(KEYWORD)
+    found = []
+    for url in results:
+        try:
+            content = requests.get(url, timeout=5).text
+            if not is_mozilla(url):
+                found.append(f"URL: {url}\n---\n{content[:500]}\n===\n")
+        except Exception as e:
+            print(f"Fout bij ophalen {url}: {e}")
+
+    with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
+        for entry in found:
+            f.write(entry + "\n")
+
+    print(f"Klaar! Resultaten zijn opgeslagen in {OUTPUT_FILE}")
+
+def get_repo_info(repo):
+    url = f"https://api.github.com/repos/{repo}"
+    response = requests.get(url)
+    return response.json()
+
+def get_issues(repo):
+    url = f"https://api.github.com/repos/{repo}/issues"
+    response = requests.get(url)
+    return response.json()
+
+def main():
+    # GitHub repo info ophalen (alleen-lezen)
+    REPO = "Ice1984m/Ice1984m"
+    print("Repo info ophalen...")
+    info = get_repo_info(REPO)
+    print(info)
+
+    print("\nOpen issues ophalen...")
+    issues = get_issues(REPO)
+    for issue in issues:
+        print(f"#{issue['number']} - {issue['title']}")
+
+    # Start automatische internet search voor Matty Moors
+    fetch_and_save_results()
+
+if __name__ == "__main__":
+    main()
+No command y found, did you mean:
+ Command c in package c-script
+ Command [ in package coreutils
+ Command k in package kona
+ Command o in package o-editor
+ Command q in package q-dns-client
+ Command ya in package yazi
+ Command yq in package yq
+~ $ $ pyton print("Hello, World!")
+bash: syntax error near unexpected token `"Hello, World!"'
+~/downloads $ import requests
+AINS)
+
+def search_bing(query, num_results=10):
+    url = f"https://www.bing.com/search?q={query.replace(' ', '+')}&count={num_results}"
+    headers = {"User-Agent": "Mozilla/5.0"}
+    response = requests.get(url, headers=headers)
+    soup = BeautifulSoup(response.text, "html.parser")
+    results = []
+    for item in soup.find_all('li', {'class': 'b_algo'}):
+        link = item.find('a', href=True)
+        if link and not is_mozilla(link['href']):
+            results.append(link['href'])
+    return results
+
+def fetch_and_save_results():
+    print(f"Zoeken naar '{KEYWORD}' (behalve Mozilla-gerelateerde bronnen)...")
+    results = search_bing(KEYWORD)
+    found = []
+    for url in results:
+        try:
+            content = requests.get(url, timeout=5).text
+            if not is_mozilla(url):
+                found.append(f"URL: {url}\n---\n{content>     main()_ == "__main__":save_results()ernet search v
+bash: syntax error near unexpected token `('
+bash: syntax error near unexpected token `('
+bash: syntax error near unexpected token `('
+bash: syntax error near unexpected token `('
+/data/data/com.termux/files/home/downloads: /data/data/com.termux/files/home/downloads: Is a directory
+No command No found, did you mean:
+ Command go in package golang
+ Command jo in package jo
+ Command o in package o-editor
+ Command co in package rcs
+No command Command found, did you mean:
+ Command comsatd in package mailutils
+ Command w3mman in package w3m
+No command Command found, did you mean:
+ Command comsatd in package mailutils
+ Command w3mman in package w3m
+No command Command found, did you mean:
+ Command comsatd in package mailutils
+ Command w3mman in package w3m
+/data/data/com.termux/files/home/downloads: /data/data/com.termux/files/home/downloads: Is a directory
+No command No found, did you mean:
+ Command go in package golang
+ Command jo in package jo
+ Command o in package o-editor
+ Command co in package rcs
+No command Command found, did you mean:
+ Command comsatd in package mailutils
+ Command w3mman in package w3m
+No command Command found, did you mean:
+ Command comsatd in package mailutils
+ Command w3mman in package w3m
+No command Command found, did you mean:
+ Command comsatd in package mailutils
+ Command w3mman in package w3m
+No command Command found, did you mean:
+ Command comsatd in package mailutils
+ Command w3mman in package w3m
+No command Command found, did you mean:
+ Command comsatd in package mailutils
+ Command w3mman in package w3m
+No command Command found, did you mean:
+ Command comsatd in package mailutils
+ Command w3mman in package w3m
+No command Command found, did you mean:
+ Command comsatd in package mailutils
+ Command w3mman in package w3m
+No command Command found, did you mean:
+ Command comsatd in package mailutils
+ Command w3mman in package w3m
+bash: syntax error near unexpected token `('
+bash: syntax error near unexpected token `('
+/data/data/com.termux/files/home/downloads: /data/data/com.termux/files/home/downloads: Is a directory
+No command No found, did you mean:
+ Command go in package golang
+ Command jo in package jo
+ Command o in package o-editor
+ Command co in package rcs
+No command Command found, did you mean:
+ Command comsatd in package mailutils
+ Command w3mman in package w3m
+No command Command found, did you mean:
+ Command comsatd in package mailutils
+ Command w3mman in package w3m
+bash: syntax error near unexpected token `('
+bash: syntax error near unexpected token `('
+bash: syntax error near unexpected token `('
+bash: command substitution: line 2: unexpected EOF while looking for matching `''
+No command bash: found, did you mean:
+ Command bash in package bash
+/data/data/com.termux/files/home/downloads: /data/data/com.termux/files/home/downloads: Is a directory
+bash: syntax error near unexpected token `('
+bash: command substitution: line 2: unexpected EOF while looking for matching `''
+No command bash: found, did you mean:
+ Command bash in package bash
+/data/data/com.termux/files/home/downloads: /data/data/com.termux/files/home/downloads: Is a directory
+No command No found, did you mean:
+ Command go in package golang
+ Command jo in package jo
+ Command o in package o-editor
+ Command co in package rcs
+No command Command found, did you mean:
+ Command comsatd in package mailutils
+ Command w3mman in package w3m
+No command Command found, did you mean:
+ Command comsatd in package mailutils
+ Command w3mman in package w3m
+No command Command found, did you mean:
+ Command comsatd in package mailutils
+ Command w3mman in package w3m
+No command Command found, did you mean:
+ Command comsatd in package mailutils
+ Command w3mman in package w3m
+No command Command found, did you mean:
+ Command comsatd in package mailutils
+ Command w3mman in package w3m
+/data/data/com.termux/files/home/downloads: /data/data/com.termux/files/home/downloads: Is a directory
+bash: syntax error near unexpected token `('
+bash: syntax error near unexpected token `('
+bash: command substitution: line 1: unexpected EOF while looking for matching `''
+No command bash: found, did you mean:
+ Command bash in package bash
+/data/data/com.termux/files/home/downloads: /data/data/com.termux/files/home/downloads: Is a directory
+bash: syntax error near unexpected token `('
+bash: command substitution: line 1: unexpected EOF while looking for matching `''
+No command bash: found, did you mean:
+ Command bash in package bash
+/data/data/com.termux/files/home/downloads: /data/data/com.termux/files/home/downloads: Is a directory
+bash: syntax error near unexpected token `('
+bash: syntax error near unexpected token `('
+bash: syntax error near unexpected token `('
+bash: syntax error near unexpected token `('
+/data/data/com.termux/files/home/downloads: /data/data/com.termux/files/home/downloads: Is a directory
+No command No found, did you mean:
+ Command go in package golang
+ Command jo in package jo
+ Command o in package o-editor
+ Command co in package rcs
+No command Command found, did you mean:
+ Command comsatd in package mailutils
+ Command w3mman in package w3m
+No command Command found, did you mean:
+ Command comsatd in package mailutils
+ Command w3mman in package w3m
+No command Command found, did you mean:
+ Command comsatd in package mailutils
+ Command w3mman in package w3m
+bash: syntax error near unexpected token `('
+bash: syntax error near unexpected token `('
+/data/data/com.termux/files/home/downloads: /data/data/com.termux/files/home/downloads: Is a directory
+bash: syntax error near unexpected token `('
+bash: command substitution: line 1: unexpected EOF while looking for matching `''
+No command bash: found, did you mean:
+ Command bash in package bash
+bash: syntax error near unexpected token `('
+bash: command substitution: line 1: unexpected EOF while looking for matching `''
+No command bash: found, did you mean:
+ Command bash in package bash
+/data/data/com.termux/files/home/downloads: /data/data/com.termux/files/home/downloads: Is a directory
+bash: syntax error near unexpected token `('
+> run
+> print("Hello, World!")
+bash: syntax error near unexpected token `"Hello, World!"'
+~/downloads $ import requests
+AINS)
+
+def search_bing(query, num_results=10):
+    url = f"https://www.bing.com/search?q={query.replace(' ', '+')}&count={num_results}"
+    headers = {"User-Agent": "Mozilla/5.0"}
+    response = requests.get(url, headers=headers)
+    soup = BeautifulSoup(response.text, "html.parser")
+    results = []
+    for item in soup.find_all('li', {'class': 'b_algo'}):
+        link = item.find('a', href=True)
+        if link and not is_mozilla(link['href']):
+            results.append(link['href'])
+    return results
+
+def fetch_and_save_results():
+    print(f"Zoeken naar '{KEYWORD}' (behalve Mozilla-gerelateerde bronnen)...")
+    results = search_bing(KEYWORD)
+    found = []
+    for url in results:
+        try:
+            content = requests.get(url, timeout=5).text
+            if not is_mozilla(url):
+                found.append(f"URL: {url}\n---\n{content>
